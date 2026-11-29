@@ -1,19 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Shaka's Portfolio icon">
-  <!-- The site's mark: a blocky "S" (same three-bar, offset-connector
-       construction as a seven-segment "5"/"S") reversed out of a rounded
-       Luna-blue tile, matching the "Z" mark's construction it replaces so
-       it stays crisp and legible down to 16px.
-       Fill colours are the exact hex values of the luna-500 and luna-900
-       custom properties from src/styles/tokens.css: this file is rasterised by
-       scripts/generate-icons.ts outside any browser/CSS context, so the
-       tokens are inlined by value rather than referenced by var(). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="sMonogramBg" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#2F71CD"/>
-      <stop offset="1" stop-color="#0A246A"/>
+    <linearGradient id="ring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#d9dee4"/>
+      <stop offset="1" stop-color="#8f99a5"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="0.36" cy="0.3" r="0.78">
+      <stop offset="0" stop-color="#7fb0ff"/>
+      <stop offset="0.45" stop-color="#3a6fd6"/>
+      <stop offset="1" stop-color="#173b94"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#e8ecf1"/>
+      <stop offset="1" stop-color="#b9c2cc"/>
     </linearGradient>
   </defs>
-  <rect width="100" height="100" rx="20" fill="url(#sMonogramBg)"/>
-  <path d="M72 30 H28 V50 H72 V70 H28" fill="none" stroke="#fff" stroke-width="12"
-        stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="32" cy="32" r="30.5" fill="url(#ring)" stroke="#6f7a86" stroke-width="1"/>
+  <circle cx="32" cy="32" r="26" fill="url(#orb)" stroke="#12307a" stroke-width="0.75"/>
+  <ellipse cx="32" cy="19" rx="19" ry="11.5" fill="url(#gloss)"/>
+  <path d="M43 21.6 39.48 25.76Q36.43 23.34 33.08 23.34Q31.34 23.34 30.43 24Q29.52 24.65 29.52 25.84Q29.52 26.69 29.99 27.24Q30.45 27.79 31.55 28.3Q32.66 28.81 35.03 29.57Q39.57 31.02 41.67 33.2Q43.77 35.38 43.77 39.24Q43.77 42.04 42.33 44.18Q40.88 46.33 38.15 47.51Q35.41 48.7 31.72 48.7Q24.68 48.7 20.23 44.42L24.09 40.13Q27.61 43.02 31.43 43.02Q33.42 43.02 34.52 42.15Q35.63 41.28 35.63 39.84Q35.63 38.82 35.2 38.16Q34.78 37.5 33.7 36.97Q32.61 36.44 30.54 35.81Q25.53 34.24 23.5 32.03Q21.46 29.83 21.46 26.48Q21.46 23.85 22.88 21.86Q24.3 19.86 26.83 18.78Q29.35 17.7 32.49 17.7Q35.84 17.7 38.4 18.68Q40.97 19.65 43 21.6Z" fill="#0d2766" fill-opacity="0.55" transform="translate(0.6 1.2)"/>
+  <path d="M43 21.6 39.48 25.76Q36.43 23.34 33.08 23.34Q31.34 23.34 30.43 24Q29.52 24.65 29.52 25.84Q29.52 26.69 29.99 27.24Q30.45 27.79 31.55 28.3Q32.66 28.81 35.03 29.57Q39.57 31.02 41.67 33.2Q43.77 35.38 43.77 39.24Q43.77 42.04 42.33 44.18Q40.88 46.33 38.15 47.51Q35.41 48.7 31.72 48.7Q24.68 48.7 20.23 44.42L24.09 40.13Q27.61 43.02 31.43 43.02Q33.42 43.02 34.52 42.15Q35.63 41.28 35.63 39.84Q35.63 38.82 35.2 38.16Q34.78 37.5 33.7 36.97Q32.61 36.44 30.54 35.81Q25.53 34.24 23.5 32.03Q21.46 29.83 21.46 26.48Q21.46 23.85 22.88 21.86Q24.3 19.86 26.83 18.78Q29.35 17.7 32.49 17.7Q35.84 17.7 38.4 18.68Q40.97 19.65 43 21.6Z" fill="url(#silver)" stroke="#a9b3be" stroke-width="0.5"/>
 </svg>
