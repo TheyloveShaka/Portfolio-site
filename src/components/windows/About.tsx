@@ -59,7 +59,7 @@ function About() {
             Shaka Nathan K
           </h1>
           <p className="font-display font-medium text-display-l text-ink-2 m-0">
-            Developer · AI Engineer · Project Lead
+            Developer · AI / MLOps Maintainer · Project Lead
           </p>
           <p className="font-ui text-body text-ink-2 m-0 flex flex-wrap items-center gap-x-2">
             <span

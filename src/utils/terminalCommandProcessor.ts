@@ -240,7 +240,7 @@ export const processCommand = (terminalString: string, terminal: Terminal): void
       break
     case 'whoami':
       terminal.write('Shaka Nathan K\r\n')
-      terminal.write('Developer & AI Engineer\r\n')
+      terminal.write('Developer · AI / MLOps Maintainer · Project Lead\r\n')
       terminal.write('Based in Kampala, Uganda\r\n')
       break
     case 'skills':

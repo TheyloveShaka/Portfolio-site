@@ -168,9 +168,9 @@ export const INTENTS: WizardIntent[] = [
     id: 'about',
     keywords: ['about', 'who is shaka', 'shaka', 'nathan', 'who built this', 'developer', 'who made this site', 'bio', 'tell me about him'],
     responses: [
-      'Shaka Nathan K: developer, AI engineer and project lead, based in Kampala, Uganda. I\'m opening About for the full picture.',
+      'Shaka Nathan K: developer, AI / MLOps maintainer and project lead, based in Kampala, Uganda. I\'m opening About for the full picture.',
     ],
-    speak: ['Shaka Nathan K: developer, AI engineer and project lead, based in Kampala.'],
+    speak: ['Shaka Nathan K: developer, AI / MLOps maintainer and project lead, based in Kampala.'],
     animation: 'Announce',
     action: 'about',
   },
