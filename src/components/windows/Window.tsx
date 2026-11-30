@@ -22,6 +22,7 @@ interface Window {
   children: ReactNode;
   mobileMaxHeight?: string
   innerScroll?: boolean
+  caption?: string
 }
 
 const DRAG_THRESHOLD_PX = 4
@@ -38,7 +39,7 @@ interface ResizeSession {
 
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max)
 
-function Window({ window: win, children, mobileMaxHeight, innerScroll }: Window) {
+function Window({ window: win, children, mobileMaxHeight, innerScroll, caption }: Window) {
   const { openOrFocusWindow, closeWindow, windowPositions, setWindowPosition, isWindowFocused } = useWindows()
   const nodeRef = useRef<HTMLDivElement>(null)
   const { themeValues } = useTheme()
@@ -232,7 +233,7 @@ function Window({ window: win, children, mobileMaxHeight, innerScroll }: Window)
       style={{ ...titleBarTheme, touchAction: isInFlowMobile ? 'manipulation' : 'none' }}
     >
       <span id="title" className="window-titlebar__text" style={{ color: titleBarTheme.color }}>
-        {win.caption}
+        {caption ?? win.caption}
       </span>
       <button
         type="button"

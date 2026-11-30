@@ -148,9 +148,9 @@ export const INTENTS: WizardIntent[] = [
     id: 'case-studies',
     keywords: ['case studies', 'case study', 'projects', 'portfolio', 'show projects', 'show me projects', 'what has he built', 'his work', 'what did he build'],
     responses: [
-      'Opening his Projects folder now. Start with The Venue Menu, a wedding and venue discovery platform for Kampala, then work your way through the rest.',
+      'Opening his Projects folder now. Start with Kaga Systems, the site for his own company, then work your way through the rest.',
     ],
-    speak: ['Opening Projects. Start with The Venue Menu.'],
+    speak: ['Opening Projects. Start with Kaga Systems.'],
     animation: 'Announce',
     action: 'caseStudies',
   },

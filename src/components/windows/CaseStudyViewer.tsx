@@ -1,74 +1,69 @@
-import { useEffect, useRef, useState } from 'react'
-import type { ReactNode } from 'react'
-import { TbBrandGithub, TbExternalLink } from 'react-icons/tb'
+import { useEffect, useRef } from 'react'
+import { TbArrowRight, TbBrandGithub, TbExternalLink, TbLock } from 'react-icons/tb'
 import Window from './Window'
-import CaseStudyMedia from '@components/CaseStudyMedia'
 import ConceptBadge from '@components/ConceptBadge'
-import PenUnderline from '@components/PenUnderline'
+import ProjectMedia from '@components/projects/ProjectMedia'
 import { useWindows } from '@contexts/WindowsContext'
-import { caseStudies, CaseStudySection } from '@/data/caseStudies'
+import { projects } from '@/data/projects'
+import type { Project } from '@/data/projects'
+import { projectSlices } from '@/data/projectShots'
+import type { ProjectSlice } from '@/data/projectShots'
 
-function renderBody(body: string, italicPrefix?: string): ReactNode[] {
-  const lines = body.split('\n')
-  const blocks: ReactNode[] = []
-  let listBuffer: string[] = []
+const hostOf = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
-  const flushList = () => {
-    if (listBuffer.length === 0) return
-    blocks.push(
-      <ul key={`list-${blocks.length}`} className="case-essay__list">
-        {listBuffer.map((item, i) => (
-          <li key={i}>{item.replace(/^-\s*/, '')}</li>
+function SliceShot({ project, slice }: { project: Project; slice: ProjectSlice }) {
+  if (slice.kind === 'phones') {
+    return (
+      <div className="prow__phones">
+        {slice.srcs.map((src, i) => (
+          <div key={src} className="device device--phone prow__phone">
+            <img
+              className="device__screen"
+              src={src}
+              alt={i === 0 ? `${project.title} vault door on a phone` : `${project.title} plot detail on a phone`}
+              width={slice.width}
+              height={slice.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
         ))}
-      </ul>,
+      </div>
     )
-    listBuffer = []
   }
-
-  lines.forEach((line) => {
-    const trimmed = line.trim()
-    if (!trimmed) return
-    if (trimmed.startsWith('- ')) {
-      listBuffer.push(trimmed)
-      return
-    }
-    flushList()
-    const isItalic = Boolean(italicPrefix) && trimmed.startsWith(italicPrefix as string)
-    blocks.push(
-      <p key={`p-${blocks.length}`} className={isItalic ? 'case-essay__paragraph case-essay__paragraph--italic' : 'case-essay__paragraph'}>
-        {trimmed}
-      </p>,
-    )
-  })
-  flushList()
-  return blocks
-}
-
-const SECTION_HEADINGS: Record<CaseStudySection['id'], string> = {
-  problem: 'Problem',
-  constraints: 'Constraints',
-  'what-i-did': 'What I did',
-  outcome: 'Outcome',
-  'what-i-took-from-it': 'What I took from it',
-}
-
-function CaseStudyViewer() {
-  const { caseStudyWindow, selectedCaseStudyId, closeWindow, isWindowFocused } = useWindows()
-  const titleRef = useRef<HTMLHeadingElement>(null)
-  const [expanded, setExpanded] = useState<Set<CaseStudySection['id']>>(
-    () => new Set(['problem', 'constraints', 'what-i-did', 'outcome', 'what-i-took-from-it']),
+  return (
+    <div className="prow__frame">
+      <img
+        src={slice.src}
+        alt={`${project.title}, ${slice.label.toLowerCase()} section`}
+        width={slice.width}
+        height={slice.height}
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
   )
+}
 
-  const study = caseStudies.find((s) => s.id === selectedCaseStudyId) ?? caseStudies[0]
+function ProjectViewer() {
+  const { caseStudyWindow, selectedCaseStudyId, openCaseStudy, closeWindow, isWindowFocused } = useWindows()
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const paneRef = useRef<HTMLDivElement>(null)
+
+  const index = Math.max(0, projects.findIndex((p) => p.id === selectedCaseStudyId))
+  const project = projects[index]
+  const next = projects[(index + 1) % projects.length]
+  const slices = projectSlices[project.id] ?? []
 
   useEffect(() => {
+    paneRef.current?.scrollTo({ top: 0 })
     let frame = 0
     let attempts = 0
     const tryFocus = () => {
       const root = document.getElementById('window-caseStudy')
       const hidden = root ? getComputedStyle(root).visibility === 'hidden' : true
       if (!hidden) {
-        titleRef.current?.focus()
+        titleRef.current?.focus({ preventScroll: true })
         return
       }
       attempts += 1
@@ -76,112 +71,98 @@ function CaseStudyViewer() {
     }
     frame = requestAnimationFrame(tryFocus)
     return () => cancelAnimationFrame(frame)
-  }, [selectedCaseStudyId, caseStudyWindow.visibility])
+  }, [project.id, caseStudyWindow.visibility])
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isWindowFocused('caseStudy')) {
-        closeWindow('caseStudy')
-      }
+      if (e.key === 'Escape' && isWindowFocused('caseStudy')) closeWindow('caseStudy')
     }
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [closeWindow, isWindowFocused])
 
-  const toggleSection = (id: CaseStudySection['id']) => {
-    setExpanded((prev) => {
-      const next = new Set(prev)
-      if (next.has(id)) next.delete(id)
-      else next.add(id)
-      return next
-    })
-  }
-
   return (
-    <Window window={caseStudyWindow}>
-      <div className="case-viewer-content">
-        <div className="case-viewer-paper">
-          <h2 ref={titleRef} tabIndex={-1} className="case-viewer__title">
-            {study.title}
-          </h2>
-          {study.kind && (
-            <div className="case-viewer__badge-row">
-              <ConceptBadge kind={study.kind} />
-            </div>
-          )}
+    <Window window={caseStudyWindow} innerScroll caption={project.title}>
+      <div className="explorer-content pview">
+        <div className="pview__bar">
+          <div className="pview__name">
+            <h2 ref={titleRef} tabIndex={-1} className="pview__title">
+              {project.title}
+            </h2>
+            <ConceptBadge kind={project.kind} />
+          </div>
+          <div className="pview__actions">
+            <a className="btn-primary pview__btn" href={project.live} target="_blank" rel="noreferrer">
+              <TbExternalLink aria-hidden="true" /> Live site
+            </a>
+            {project.repo ? (
+              <a className="btn-secondary pview__btn" href={project.repo} target="_blank" rel="noreferrer">
+                <TbBrandGithub aria-hidden="true" /> Repo
+              </a>
+            ) : (
+              <span className="pview__private" title={project.repoPrivate ? 'This repository is private' : 'No public repository'}>
+                <TbLock aria-hidden="true" /> {project.repoPrivate ? 'Private repo' : 'No public repo'}
+              </span>
+            )}
+          </div>
+        </div>
+        <div className="explorer-address-row pview__address">
+          <span className="explorer-address-row__label">Address</span>
+          <a className="pview__url" href={project.live} target="_blank" rel="noreferrer">
+            {hostOf(project.live)}
+          </a>
+        </div>
 
-          <CaseStudyMedia study={study} variant="viewer" active />
-
-          <div className="case-viewer__lara-card">
-            <p className="case-viewer__eyebrow">{study.eyebrow}</p>
-            <h3 className="case-viewer__headline">{study.headline}</h3>
-            <p className="case-viewer__summary">{study.summary}</p>
-            <p className="case-viewer__metrics">
-              {study.metrics
-                .map((m) => `${m.label}: ${m.verified ? m.value : 'Outcome not yet measured'}`)
-                .join(' · ')}
+        <div ref={paneRef} className="explorer-pane pview__pane" key={project.id}>
+          <header className="pview__head">
+            <p className="pview__intro">{project.intro}</p>
+            <p className="pview__stack">
+              {project.platform} · {project.stack.join(', ')}
             </p>
+          </header>
+
+          <div className="pview__hero">
+            <ProjectMedia project={project} eager size="hero" />
           </div>
 
-          <div className="case-essay">
-            {study.sections.map((section) => {
-              const isOpen = expanded.has(section.id)
-              const headerId = `${study.id}-${section.id}-header`
-              const panelId = `${study.id}-${section.id}-panel`
-              const isPenHeading = section.id === 'what-i-took-from-it'
-
+          <ol className="prows">
+            {slices.map((slice, i) => {
+              const story = project.stories[i]
+              const side = i % 2 === 0 ? 'left' : 'right'
               return (
-                <div key={section.id} className="case-essay__section">
-                  <h3 className="case-essay__section-heading-wrap">
-                    <button
-                      type="button"
-                      id={headerId}
-                      className="case-essay__section-header"
-                      aria-expanded={isOpen}
-                      aria-controls={panelId}
-                      onClick={() => toggleSection(section.id)}
-                    >
-                      {isPenHeading ? (
-                        <span className="case-essay__pen-heading">
-                          {SECTION_HEADINGS[section.id]}
-                          <PenUnderline variant="static" />
-                        </span>
-                      ) : (
-                        SECTION_HEADINGS[section.id]
-                      )}
-                      <span className="case-essay__chevron" aria-hidden="true">
-                        {isOpen ? '−' : '+'}
-                      </span>
-                    </button>
-                  </h3>
-                  {isOpen && (
-                    <div id={panelId} role="region" aria-labelledby={headerId} className="case-essay__panel">
-                      {renderBody(section.body, 'Outcome not yet measured')}
+                <li key={slice.kind === 'page' ? slice.src : slice.label} className={`prow prow--${side} prow--${slice.kind}`}>
+                  <figure className="prow__shot">
+                    <SliceShot project={project} slice={slice} />
+                    <figcaption className="prow__file">
+                      {project.id}.png · {slice.label}
+                    </figcaption>
+                  </figure>
+                  {story && (
+                    <div className="prow__note">
+                      <p className="prow__step">
+                        {String(i + 1).padStart(2, '0')} / {String(slices.length).padStart(2, '0')}
+                      </p>
+                      <h3 className="prow__heading">{story.heading}</h3>
+                      <p className="prow__body">{story.body}</p>
                     </div>
                   )}
-                </div>
+                </li>
               )
             })}
-          </div>
+          </ol>
 
-          {(study.live || study.repo) && (
-            <div className="case-viewer__links">
-              {study.live && (
-                <a href={study.live} target="_blank" rel="noreferrer" className="case-viewer__link">
-                  <TbExternalLink aria-hidden="true" /> Live site
-                </a>
-              )}
-              {study.repo && (
-                <a href={study.repo} target="_blank" rel="noreferrer" className="case-viewer__link">
-                  <TbBrandGithub aria-hidden="true" /> Repository
-                </a>
-              )}
-            </div>
-          )}
+          <footer className="pview__end">
+            <button type="button" className="btn-secondary pview__btn" onClick={() => openCaseStudy(next.id)}>
+              Next: {next.title} <TbArrowRight aria-hidden="true" />
+            </button>
+          </footer>
+        </div>
+        <div className="explorer-status-strip">
+          {slices.length} sections · {project.platform}
         </div>
       </div>
     </Window>
   )
 }
 
-export default CaseStudyViewer
+export default ProjectViewer

@@ -1,7 +1,7 @@
-import { projectKindLabel } from '@/data/caseStudies'
-import type { ProjectKind } from '@/data/caseStudies'
+import { projectKindLabel } from '@/data/projects'
+import type { ProjectKind } from '@/data/projects'
 
-const NEUTRAL_KINDS: ReadonlySet<ProjectKind> = new Set<ProjectKind>(['commercial', 'passion'])
+const NEUTRAL_KINDS: ReadonlySet<ProjectKind> = new Set<ProjectKind>(['company', 'commercial', 'client-in-progress', 'passion'])
 interface ConceptBadgeProps {
   kind: ProjectKind
 }
